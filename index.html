@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sponkie Wookie Shop</title>
+  <link rel="stylesheet" href="autos.css">
+</head>
+<body>
+
+  <header class="header">
+   <div class="logo">
+  <img src="logo.jpeg" alt="Sponkie Wookie Shop" style="height: 230px; border-radius: 20px;" />
+<p>spookie wookie shop</p>
+</div>
+  </header>
+
+  <nav class="navbar">
+    <a href="sedanes.html" class="nav-item">
+      <img src="sedanes.webp" alt="Sedanes"/>
+      <span>Sedanes</span>
+    </a>
+    <a href="suvs.html" class="nav-item">
+      <img src="suvs.webp" alt="SUVs"/>
+      <span>SUVs</span>
+    </a>
+    <a href="deportivos.html" class="nav-item">
+      <img src="deportivos.webp" alt="Deportivos"/>
+      <span>Deportivos</span>
+    </a>
+    <a href="electricos.html" class="nav-item">
+      <img src="electricos.webp" alt="Eléctricos"/>
+      <span>Eléctricos</span>
+    </a>
+  </nav>
+
+  <section class="info-section">
+
+    <div class="card" id="mision">
+      <h2> Nuestra Misión</h2>
+      <p>
+        En Sponkie Wookie Shop, nuestra misión es ofrecer a cada cliente una experiencia
+        de compra única, accesible y llena de confianza. Conectamos a las personas con
+        el auto perfecto para su estilo de vida, brindando atención personalizada,
+        honestidad y precios justos en cada transacción.
+      </p>
+    </div>
+
+    <div class="card" id="vision">
+      <h2> Nuestra Visión</h2>
+      <p>
+        Ser la agencia de autos más querida y reconocida de la región, destacándonos
+        por nuestra calidez humana, variedad de vehículos y compromiso con la
+        satisfacción total del cliente. Queremos que cada persona que salga de nuestro
+        negocio lo haga sonriendo, con las llaves del auto de sus sueños en la mano.
+      </p>
+    </div>
+
+  </section>
+
+
+  <section class="form-section" id="formulario">
+    <h2>🛒 Formulario de Compra / Venta</h2>
+    <div class="formulario">
+
+      <input type="text"    id="nombre"   placeholder="Tu nombre completo" />
+      <input type="email"   id="correo"   placeholder="Tu correo electrónico" />
+      <input type="tel"     id="telefono" placeholder="Teléfono" />
+      <input type="text"    id="auto"     placeholder="Auto de interés o auto a vender" />
+
+      <select id="operacion">
+        <option value="">¿Qué deseas hacer?</option>
+        <option value="comprar">Comprar un auto</option>
+        <option value="vender">Vender mi auto</option>
+      </select>
+
+      <textarea id="mensaje" placeholder="Cuéntanos más sobre lo que buscas..." rows="4"></textarea>
+
+      <button onclick="enviarFormulario()">Enviar solicitud 💌</button>
+
+      <p id="confirmacion" class="confirmacion"></p>
+
+    </div>
+  </section>
+
+  <footer>
+    <p>sponkie wookie shop</p>
+  </footer>
+
+  <script>
+
+    function enviarFormulario() {
+
+      var nombre    = document.getElementById('nombre').value;
+      var correo    = document.getElementById('correo').value;
+      var operacion = document.getElementById('operacion').value;
+
+      
+      var mensaje = document.getElementById('confirmacion');
+
+      if (nombre == '' || correo == '' || operacion == '') {
+        mensaje.style.color = '#c0507a';
+        mensaje.textContent = 'Por favor completa tu nombre, correo y tipo de operación.';
+        return; 
+      }
+
+      mensaje.style.color = '#3a6e50';
+      mensaje.textContent = 'Gracias, ' + nombre + '! Te contactaremos pronto';
+
+      document.getElementById('nombre').value    = '';
+      document.getElementById('correo').value    = '';
+      document.getElementById('telefono').value  = '';
+      document.getElementById('auto').value      = '';
+      document.getElementById('operacion').value = '';
+      document.getElementById('mensaje').value   = '';
+
+    }
+
+  </script>
+
+</body>
+</html>
